@@ -153,3 +153,8 @@ ax2.grid(False)
 
 fig.subplots_adjust(bottom=0.22, right=0.88)
 plt.show()
+
+
+
+
+#games.to_csv('data/Mend-2020-2024/games_list.csv')

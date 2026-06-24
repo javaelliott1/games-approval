@@ -1,0 +1,9 @@
+# Steam Reception Expectation Modeling
+
+Steam reviews are not just sentiment; they are market feedback. For developers, publishers, and platform teams, the useful question is not simply whether players liked a game, but whether reception matched what the game’s positioning should have led us to expect. A niche indie title and a high-budget franchise release face very different audience expectations, so the same approval rate can signal very different business outcomes.
+
+For this project, I predict **Steam reception relative to market expectation**. I define the target as `qualified_approval_90d`: the recommendation rate during the 90 days after a game reaches at least 50 reviews. This creates a fairer benchmark for both major launches and slower-discovery titles, while keeping the outcome close enough to release to be relevant for product, marketing, and portfolio decisions.
+
+I use non-leaky Steam metadata: price, release timing, genres, tags, categories, descriptions, language support, and derived flags like indie, multiplayer, free-to-play, and early access. I model this with sample-weighted XGBoost because the data is tabular, nonlinear, and interaction-heavy. The model improves over a mean baseline, reducing MAE from `0.119` to `0.102` and RMSE from `0.158` to `0.135`.
+
+The business value is in the residual: `expectation_gap = actual approval - predicted approval`. Positive gaps identify games that exceeded market expectations; negative gaps flag games that underdelivered relative to their positioning. One early finding is that non-indie games are harder to predict than indie games: non-indie MAE is `0.129` versus `0.091` for indie games. That suggests indie reception is more directly explained by store-page positioning, while non-indie reception depends more on harder-to-measure business risks like franchise expectations, launch quality, monetization strategy, hype, and player trust.
